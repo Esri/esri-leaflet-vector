@@ -32,6 +32,9 @@ node_modules
 # Optional REPL history
 .node_repl_history
 
+# Vitest screenshots
+__screenshots__
+
 dist/
 debug/*.html
 !debug/edge-of-the-world.html
