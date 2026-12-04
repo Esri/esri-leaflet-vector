@@ -1,5 +1,3 @@
-/* eslint-env mocha */
-
 describe("VectorTileLayer", () => {
   // These must be vars (instead of const) due to how the unit tests are run:
   const itemId = "1c365daf37a744fbad748b67aa69dac8";
@@ -36,6 +34,18 @@ describe("VectorTileLayer", () => {
     const layer = L.esri.Vector.vectorTileLayer(itemId);
 
     expect(layer.options.key).to.equal(itemId);
+  });
+
+  it("should forward a custom worker URL to the MapLibre layer", () => {
+    const maplibreWorkerUrl = "https://example.com/maplibre-gl-worker.mjs";
+    const layer = L.esri.Vector.vectorTileLayer(itemId, {
+      maplibreWorkerUrl,
+    });
+    layer._createMaplibreLayer({ version: 8, sources: {}, layers: [] });
+
+    expect(layer._maplibreGL.options.maplibreWorkerUrl).to.equal(
+      maplibreWorkerUrl,
+    );
   });
 
   it("should save the key from the constructor - serviceUrl", () => {
@@ -113,7 +123,7 @@ describe("VectorTileLayer", () => {
     expect(layer.options.portalUrl).to.equal(onPremisePortalUrl);
   });
 
-  it("should emit load-error for invalid itemID", (done) => {
+  it("should emit load-error for invalid itemID", async () => {
     server.respondWith(
       "GET",
       "https://esri.maps.arcgis.com/sharing/rest/content/items/75f4dfdff19e445395653121a95a85db_WRONG/resources/styles/root.json?f=json",
@@ -146,15 +156,19 @@ describe("VectorTileLayer", () => {
         portalUrl: "https://esri.maps.arcgis.com",
       },
     );
-    layer.on("load-error", (e) => {
-      expect(e.type).to.equal("load-error");
-      done();
+    const loadErrorPromise = new Promise((resolve) => {
+      layer.on("load-error", (e) => {
+        expect(e.type).to.equal("load-error");
+        resolve();
+      });
     });
     server.respond();
     server.respond();
+
+    await loadErrorPromise;
   });
 
-  it("should emit load-error for bad service url", (done) => {
+  it("should emit load-error for bad service url", async () => {
     server.respondWith(
       "GET",
       "https://tiles.arcgis.com/tiles/P3ePLMYs2RVChkJx/arcgis/rest/services/Microsoft_Building_Footprints_WRONG/VectorTileServer?f=json",
@@ -170,10 +184,14 @@ describe("VectorTileLayer", () => {
     const layer = new L.esri.Vector.VectorTileLayer(
       "https://tiles.arcgis.com/tiles/P3ePLMYs2RVChkJx/arcgis/rest/services/Microsoft_Building_Footprints_WRONG/VectorTileServer",
     );
-    layer.on("load-error", (e) => {
-      expect(e.type).to.equal("load-error");
-      done();
+    const loadErrorPromise = new Promise((resolve) => {
+      layer.on("load-error", (e) => {
+        expect(e.type).to.equal("load-error");
+        resolve();
+      });
     });
     server.respond();
+
+    await loadErrorPromise;
   });
 });

@@ -32,9 +32,18 @@ node_modules
 # Optional REPL history
 .node_repl_history
 
+# Vitest screenshots
+__screenshots__
+
 dist/
 debug/*.html
 !debug/edge-of-the-world.html
 !debug/sample.html
 
 *.code-workspace
+.vscode
+
+# environment files
+.env
+.env.example
+*/apikey.js

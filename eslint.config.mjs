@@ -1,6 +1,5 @@
 import { defineConfig } from "eslint/config";
 import importPlugin from "eslint-plugin-import-x";
-import globals from "globals";
 import eslintConfigPrettier from "eslint-config-prettier/flat";
 
 // We are using eslint-config-mourner to be consistent with the Leaflet project:
@@ -54,9 +53,16 @@ export default defineConfig([
     files: ["spec/**"],
     languageOptions: {
       globals: {
-        ...globals.mocha,
-        sinon: "readable",
+        afterAll: "readable",
+        afterEach: "readable",
+        beforeAll: "readable",
+        beforeEach: "readable",
+        describe: "readable",
         expect: "readable",
+        it: "readable",
+        test: "readable",
+        vi: "readable",
+        sinon: "readable",
         L: "writeable",
       },
     },

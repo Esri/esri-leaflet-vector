@@ -1,4 +1,3 @@
-/* eslint-env mocha */
 const itemId = "287c07ef752246d08bb4712fd4b74438";
 const apikey = "1234";
 const basemapKey = "ArcGIS:Streets";

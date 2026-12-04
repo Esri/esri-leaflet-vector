@@ -106,6 +106,7 @@ export const VectorTileLayer = Layer.extend({
       pane: this.options.pane,
       opacity: this.options.opacity,
       preserveDrawingBuffer: this.options.preserveDrawingBuffer,
+      maplibreWorkerUrl: this.options.maplibreWorkerUrl,
     });
 
     this._ready = true;
