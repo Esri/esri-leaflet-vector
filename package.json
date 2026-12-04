@@ -2,6 +2,7 @@
   "name": "esri-leaflet-vector",
   "description": "Esri vector basemap and vector tile layer plugin for Leaflet.",
   "version": "5.0.0",
+  "type": "module",
   "author": "John Gravois (https://johngravois.com)",
   "contributors": [
     "Patrick Arlt <parlt@esri.com> (http://patrickarlt.com)",
@@ -47,6 +48,8 @@
     "src/**/*.js",
     "dist/*.js",
     "dist/*.js.map",
+    "dist/*.mjs",
+    "dist/*.mjs.map",
     "dist/*.json",
     "index.d.ts"
   ],
@@ -68,15 +71,16 @@
   "exports": {
     ".": {
       "types": "./index.d.ts",
-      "import": "./src/EsriLeafletVector.js",
-      "default": "./src/EsriLeafletVector.js"
+      "import": "./dist/esri-leaflet-vector-debug.js",
+      "default": "./dist/esri-leaflet-vector-debug.js"
     },
     "./dist/esri-leaflet-vector-debug.js": "./dist/esri-leaflet-vector-debug.js",
-    "./dist/esri-leaflet-vector-bundled.js": "./dist/esri-leaflet-vector-bundled.js"
+    "./dist/esri-leaflet-vector-bundled.js": "./dist/esri-leaflet-vector-bundled.js",
+    "./dist/maplibre-gl-worker.mjs": "./dist/maplibre-gl-worker.mjs"
   },
-  "main": "dist/esri-leaflet-vector-bundled.js",
-  "module": "src/EsriLeafletVector.js",
-  "browser": "dist/esri-leaflet-vector-bundled.js",
+  "main": "dist/esri-leaflet-vector-debug.js",
+  "module": "dist/esri-leaflet-vector-debug.js",
+  "browser": "dist/esri-leaflet-vector-debug.js",
   "types": "index.d.ts",
   "readmeFilename": "README.md",
   "repository": {
@@ -85,7 +89,7 @@
   },
   "scripts": {
     "prebuild": "mkdirp dist",
-    "build": "rollup -c profiles/debug.js & rollup -c profiles/production.js && npm run copy-maplibre-worker && npm run copy-legacy-cdn-bundle",
+    "build": "rollup -c profiles/debug.js && rollup -c profiles/production.js && npm run copy-maplibre-worker && npm run copy-legacy-cdn-bundle",
     "build-dev": "rollup -c profiles/debug.js && npm run copy-maplibre-worker",
     "copy-legacy-cdn-bundle": "cp dist/esri-leaflet-vector-bundled.js dist/esri-leaflet-vector.js && cp dist/esri-leaflet-vector-bundled.js.map dist/esri-leaflet-vector.js.map",
     "copy-maplibre-worker": "cp node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs dist/maplibre-gl-worker.mjs && cp node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs.map dist/maplibre-gl-worker.mjs.map",
@@ -104,6 +108,7 @@
     "test": "npm run lint && vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
+    "test:browser": "npm run build && node scripts/browser-smoke.mjs",
     "release": "./scripts/release.sh"
   }
 }

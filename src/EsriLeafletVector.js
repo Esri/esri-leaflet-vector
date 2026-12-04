@@ -1,8 +1,5 @@
 // export version
 import packageInfo from "../package.json";
-import { autoSetMaplibreWorkerUrl } from "./MaplibreGLLayer.js";
-
-autoSetMaplibreWorkerUrl();
 
 const version = packageInfo.version;
 export { version as VERSION };

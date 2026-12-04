@@ -23,12 +23,19 @@ Take a look at the [live demo](https://developers.arcgis.com/esri-leaflet/sample
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <!-- Load Leaflet from CDN -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
-    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
-
-    <!-- Esri Leaflet and Esri Leaflet Vector -->
-    <script src="https://unpkg.com/esri-leaflet/dist/esri-leaflet.js"></script>
-    <script src="https://unpkg.com/esri-leaflet-vector@4/dist/esri-leaflet-vector.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+    <script type="importmap">
+      {
+        "imports": {
+          "leaflet": "https://unpkg.com/leaflet@1.9.4/dist/leaflet-src.esm.js",
+          "esri-leaflet": "https://esm.sh/esri-leaflet@3.0.12/dist/esri-leaflet-debug.js?external=leaflet",
+          "esri-leaflet-vector": "https://unpkg.com/esri-leaflet-vector@5.0.0/dist/esri-leaflet-vector-bundled.js"
+        }
+      }
+    </script>
 
     <style>
       body {
@@ -49,7 +56,12 @@ Take a look at the [live demo](https://developers.arcgis.com/esri-leaflet/sample
   <body>
     <div id="map"></div>
 
-    <script>
+    <script type="module">
+      import * as Leaflet from "leaflet";
+      import * as EsriLeaflet from "esri-leaflet";
+      import * as Vector from "esri-leaflet-vector";
+
+      const L = { ...Leaflet, esri: { ...EsriLeaflet, Vector } };
       var map = L.map("map").setView([40.706, -73.926], 14);
 
       L.esri.Vector.vectorBasemapLayer("arcgis/outdoor", {
@@ -59,6 +71,53 @@ Take a look at the [live demo](https://developers.arcgis.com/esri-leaflet/sample
   </body>
 </html>
 ```
+
+## ESM Builds and Workers
+
+Version 5 uses ESM, not classic script globals. The CDN example above requires
+the version 5 release to be published. For local development, use the import maps
+in `examples/quickstart-dev.html` and `examples/quickstart-prod.html` over HTTP.
+The examples construct a page-local `L` object; the library does not modify globals.
+Esri Leaflet's UMD distribution is converted to ESM by esm.sh with Leaflet external
+so the application and both plugins share one Leaflet instance.
+
+- `npm run build-dev` builds the unminified debug module with MapLibre external.
+- `npm run build` builds debug and minified production sequentially, then copies the worker and the legacy-named ESM bundle.
+- `npm run dev` builds and watches debug; `npm start` builds and watches both outputs.
+- `npm run test:browser` checks both builds, worker rendering, and all example imports in Chromium.
+- `npm pack` and `npm publish` build first and include the worker and source maps.
+
+The package's default import uses the external-dependency debug module. To supply
+your own compatible MapLibre version in a browser, map `maplibre-gl` to its ESM URL
+and `esri-leaflet-vector` to `dist/esri-leaflet-vector-debug.js`. With a bundler,
+install the peer dependencies and import `esri-leaflet-vector` normally.
+For CDN usage with MapLibre included, use `dist/esri-leaflet-vector-bundled.js`;
+only Leaflet and Esri Leaflet need import-map entries. Mapping `maplibre-gl` does
+not replace the MapLibre embedded in that build. The legacy `dist/esri-leaflet-vector.js`
+filename is also ESM, not a global script.
+
+MapLibre resolves its default worker relative to its ESM module URL. The production
+worker is published beside the bundle; an external MapLibre uses its own worker.
+Keep the worker version matched to the MapLibre version and allow it in your CSP.
+An empty `getMaplibreWorkerUrl()` means native default resolution is in use.
+To override it before adding a layer:
+
+```js
+import { setMaplibreWorkerUrl, vectorBasemapLayer } from "esri-leaflet-vector";
+
+setMaplibreWorkerUrl("https://example.com/maplibre-gl-worker.mjs");
+vectorBasemapLayer("arcgis/outdoor", {
+  apiKey: "...",
+  maplibreWorkerUrl: "https://example.com/maplibre-gl-worker.mjs",
+}).addTo(map);
+```
+
+Use either the setter or the layer option; both configure the shared MapLibre
+worker pool, not a separate pool per layer. Alternatively,
+`autoSetMaplibreWorkerUrl(moduleUrl)` resolves a colocated worker from an explicit
+absolute module URL without replacing an existing setting. With no URL it leaves
+MapLibre's native resolution unchanged. The worker is also available through the
+package export `esri-leaflet-vector/dist/maplibre-gl-worker.mjs` for bundler URL handling.
 
 ## API Reference
 

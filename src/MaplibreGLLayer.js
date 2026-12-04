@@ -23,19 +23,6 @@ function hasWorkerUrlApi() {
   );
 }
 
-function resolveCurrentScriptUrl() {
-  if (typeof document === "undefined") {
-    return null;
-  }
-
-  const currentScript = document.currentScript;
-  if (currentScript && currentScript.src) {
-    return currentScript.src;
-  }
-
-  return null;
-}
-
 export function getMaplibreWorkerUrl() {
   if (!hasWorkerUrlApi()) {
     return "";
@@ -61,14 +48,11 @@ export function autoSetMaplibreWorkerUrl(scriptUrl) {
     return false;
   }
 
-  const resolvedScriptUrl = scriptUrl || resolveCurrentScriptUrl();
-  if (!resolvedScriptUrl) {
+  if (!scriptUrl) {
     return false;
   }
 
-  maplibregl.setWorkerUrl(
-    new URL("./maplibre-gl-worker.mjs", resolvedScriptUrl).href,
-  );
+  maplibregl.setWorkerUrl(new URL("./maplibre-gl-worker.mjs", scriptUrl).href);
   return true;
 }
 

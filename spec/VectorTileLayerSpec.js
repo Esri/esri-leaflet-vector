@@ -36,6 +36,18 @@ describe("VectorTileLayer", () => {
     expect(layer.options.key).to.equal(itemId);
   });
 
+  it("should forward a custom worker URL to the MapLibre layer", () => {
+    const maplibreWorkerUrl = "https://example.com/maplibre-gl-worker.mjs";
+    const layer = L.esri.Vector.vectorTileLayer(itemId, {
+      maplibreWorkerUrl,
+    });
+    layer._createMaplibreLayer({ version: 8, sources: {}, layers: [] });
+
+    expect(layer._maplibreGL.options.maplibreWorkerUrl).to.equal(
+      maplibreWorkerUrl,
+    );
+  });
+
   it("should save the key from the constructor - serviceUrl", () => {
     const layer = L.esri.Vector.vectorTileLayer(serviceUrl);
 

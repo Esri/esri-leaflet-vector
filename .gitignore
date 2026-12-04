@@ -42,3 +42,8 @@ debug/*.html
 
 *.code-workspace
 .vscode
+
+# environment files
+.env
+.env.example
+*/apikey.js

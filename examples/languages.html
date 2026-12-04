@@ -7,22 +7,17 @@
     />
     <title>Esri Leaflet Tutorials: Change the basemap style</title>
 
-    <!-- Load Leaflet from CDN or local node_modules -->
     <link rel="stylesheet" href="../node_modules/leaflet/dist/leaflet.css" />
-    <script src="../node_modules/leaflet/dist/leaflet.js"></script>
-
-    <!--
-    Load maplibre-gl from CDN or local node_modules for dev/debug purposes because it is not bundled in Esri Leaflet Vector's dev/debug code
-    (note also that loading maplibre-gl.css is not necessary)
-  -->
-    <script
-      src="../node_modules/maplibre-gl/dist/maplibre-gl.mjs"
-      type="module"
-    ></script>
-
-    <!-- Load Esri Leaflet and Esri Leaflet Vector plugin dev/debug version -->
-    <script src="../node_modules/esri-leaflet/dist/esri-leaflet.js"></script>
-    <script src="../dist/esri-leaflet-vector-debug.js"></script>
+    <script type="importmap">
+      {
+        "imports": {
+          "leaflet": "../node_modules/leaflet/dist/leaflet-src.esm.js",
+          "esri-leaflet": "https://esm.sh/esri-leaflet@3.0.12/dist/esri-leaflet-debug.js?external=leaflet",
+          "maplibre-gl": "../node_modules/maplibre-gl/dist/maplibre-gl.mjs",
+          "esri-leaflet-vector": "../dist/esri-leaflet-vector-debug.js"
+        }
+      }
+    </script>
 
     <style>
       body {
@@ -43,12 +38,16 @@
   </head>
   <body>
     <div id="map"></div>
-    <script>
+    <script type="module">
+      import * as Leaflet from "leaflet";
+      import * as EsriLeaflet from "esri-leaflet";
+      import * as Vector from "esri-leaflet-vector";
+      import { apiKey } from "./apikey.js";
+      const L = { ...Leaflet, esri: { ...EsriLeaflet, Vector } };
+
       const map = L.map("map", {
         minZoom: 2,
       }).setView([35.7088, 48.879], 4);
-
-      const apiKey = "<YOUR ARCGIS API KEY HERE>";
 
       const basemapStyle = "arcgis/outdoor";
 
@@ -101,11 +100,6 @@
       };
 
       L.control.layers(basemapLayers, null, { collapsed: false }).addTo(map);
-
-      // Support RTL languages such as Arabic and Hebrew - this method is no longer necessary as of MapLibre 6.0
-      L.esri.Vector.setRTLTextPlugin(
-        "https://unpkg.com/@mapbox/mapbox-gl-rtl-text@0.2.3/mapbox-gl-rtl-text.js",
-      );
     </script>
   </body>
 </html>
