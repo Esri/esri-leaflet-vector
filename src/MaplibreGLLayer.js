@@ -8,7 +8,69 @@ import {
   Util,
 } from "leaflet";
 
-import { Map } from "maplibre-gl";
+import * as maplibregl from "maplibre-gl";
+
+function getMaplibreApi() {
+  return maplibregl || null;
+}
+
+function hasWorkerUrlApi() {
+  const api = getMaplibreApi();
+  return !!(
+    api &&
+    typeof api.getWorkerUrl === "function" &&
+    typeof api.setWorkerUrl === "function"
+  );
+}
+
+function resolveCurrentScriptUrl() {
+  if (typeof document === "undefined") {
+    return null;
+  }
+
+  const currentScript = document.currentScript;
+  if (currentScript && currentScript.src) {
+    return currentScript.src;
+  }
+
+  return null;
+}
+
+export function getMaplibreWorkerUrl() {
+  if (!hasWorkerUrlApi()) {
+    return "";
+  }
+
+  return maplibregl.getWorkerUrl();
+}
+
+export function setMaplibreWorkerUrl(url) {
+  if (!hasWorkerUrlApi()) {
+    return;
+  }
+
+  maplibregl.setWorkerUrl(url);
+}
+
+export function autoSetMaplibreWorkerUrl(scriptUrl) {
+  if (!hasWorkerUrlApi()) {
+    return false;
+  }
+
+  if (maplibregl.getWorkerUrl()) {
+    return false;
+  }
+
+  const resolvedScriptUrl = scriptUrl || resolveCurrentScriptUrl();
+  if (!resolvedScriptUrl) {
+    return false;
+  }
+
+  maplibregl.setWorkerUrl(
+    new URL("./maplibre-gl-worker.mjs", resolvedScriptUrl).href,
+  );
+  return true;
+}
 
 export const MaplibreGLJSLayer = Layer.extend({
   options: {
@@ -158,6 +220,18 @@ export const MaplibreGLJSLayer = Layer.extend({
       return;
     }
 
+    const MaplibreMapCtor = maplibregl && maplibregl.Map;
+    if (!MaplibreMapCtor) {
+      throw new Error(
+        "MapLibre GL is unavailable. Use the bundled build for direct browser usage or ensure maplibre-gl is installed/resolved in your bundler.",
+      );
+    }
+
+    const workerUrl = this.options.maplibreWorkerUrl;
+    if (workerUrl) {
+      setMaplibreWorkerUrl(workerUrl);
+    }
+
     const center = this._map.getCenter();
 
     const options = extend({}, this.options, {
@@ -167,12 +241,14 @@ export const MaplibreGLJSLayer = Layer.extend({
       attributionControl: false,
     });
 
+    delete options.maplibreWorkerUrl;
+
     // Keep MapLibre from constraining the camera independently of Leaflet.
     if (options.transformConstrain === undefined) {
       options.transformConstrain = (center, zoom) => ({ center, zoom });
     }
 
-    this._glMap = new Map(options);
+    this._glMap = new MaplibreMapCtor(options);
 
     // Listen for style data error (401 Unauthorized)
     this._glMap.on("error", (error) => {
