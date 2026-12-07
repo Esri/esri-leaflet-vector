@@ -26,7 +26,6 @@
     <div id="map"></div>
 
     <script>
-
       // deeper than zoom level 15, missing tiles may be encountered
       var map = L.map("map", {}).setView([34.0522, -118.2437], 15);
 
@@ -35,7 +34,7 @@
       const apiKey = "YOUR API KEY HERE";
 
       vectorTiles["Default"] = L.esri.Vector.vectorBasemapLayer("", {
-        apiKey
+        apiKey,
       });
 
       L.esri.get(
@@ -54,7 +53,7 @@
             vectorTiles[style.name] = L.esri.Vector.vectorBasemapLayer(
               style.path,
               {
-                apiKey
+                apiKey,
               },
             );
           });
