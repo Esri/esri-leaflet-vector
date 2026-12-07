@@ -47,6 +47,8 @@
     "src/**/*.js",
     "dist/*.js",
     "dist/*.js.map",
+    "dist/*.mjs",
+    "dist/*.mjs.map",
     "dist/*.json",
     "index.d.ts"
   ],

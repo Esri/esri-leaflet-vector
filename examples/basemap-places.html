@@ -7,20 +7,10 @@
     />
     <title>Esri Leaflet Vector: Display basemap places</title>
 
-    <!-- Load Leaflet from CDN or local node_modules -->
     <link rel="stylesheet" href="../node_modules/leaflet/dist/leaflet.css" />
     <script src="../node_modules/leaflet/dist/leaflet.js"></script>
-
-    <!--
-    Load maplibre-gl from CDN or local node_modules for dev/debug purposes because it is not bundled in Esri Leaflet Vector's dev/debug code
-    (note also that loading maplibre-gl.css is not necessary)
-  -->
-    <!-- script src="../node_modules/maplibre-gl/dist/maplibre-gl.mjs" type="module"></script -->
-    <script src="https://unpkg.com/maplibre-gl@6.15.0/dist/maplibre-gl.mjs"></script>
-
-    <!-- Load Esri Leaflet and Esri Leaflet Vector plugin dev/debug version -->
     <script src="../node_modules/esri-leaflet/dist/esri-leaflet.js"></script>
-    <script src="../dist/esri-leaflet-vector-debug.js"></script>
+    <script src="../dist/esri-leaflet-vector.js"></script>
 
     <style>
       body {
@@ -41,17 +31,17 @@
   </head>
   <body>
     <div id="map"></div>
-    <script>
+    <script type="module">
+
       const map = L.map("map", {
         minZoom: 2,
       }).setView([34.101, -118.339], 17);
-      const apiKey = "<YOUR ARCGIS API KEY HERE>";
 
       const basemapStyle = "arcgis/navigation";
 
       const getLayer = (places) => {
         return L.esri.Vector.vectorBasemapLayer(basemapStyle, {
-          apiKey: apiKey,
+          apiKey: "YOUR API KEY HERE",
           version: 2,
           places: places,
         });

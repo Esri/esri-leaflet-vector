@@ -8,7 +8,7 @@ import {
   Util,
 } from "leaflet";
 
-import { Map } from "maplibre-gl";
+import * as maplibregl from "maplibre-gl";
 
 export const MaplibreGLJSLayer = Layer.extend({
   options: {
@@ -158,6 +158,18 @@ export const MaplibreGLJSLayer = Layer.extend({
       return;
     }
 
+    const MapConstructor =
+      (maplibregl && maplibregl.Map) ||
+      (typeof globalThis !== "undefined" &&
+        globalThis.maplibregl &&
+        globalThis.maplibregl.Map);
+
+    if (!MapConstructor) {
+      throw new Error(
+        "MapLibre GL JS is not loaded. In unbundled mode, load maplibre-gl and set globalThis.maplibregl before creating a vector layer.",
+      );
+    }
+
     const center = this._map.getCenter();
 
     const options = extend({}, this.options, {
@@ -172,7 +184,7 @@ export const MaplibreGLJSLayer = Layer.extend({
       options.transformConstrain = (center, zoom) => ({ center, zoom });
     }
 
-    this._glMap = new Map(options);
+    this._glMap = new MapConstructor(options);
 
     // Listen for style data error (401 Unauthorized)
     this._glMap.on("error", (error) => {

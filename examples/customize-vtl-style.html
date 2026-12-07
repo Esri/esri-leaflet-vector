@@ -1,6 +1,6 @@
 <!--
 
-To run this demo, you need to replace 'YOUR_API_KEY' with an API key from the ArcGIS Developers dashboard.
+To run this demo, set the API key value in apikey.js.
 
 Sign up for a free account and get an API key.
 
@@ -16,22 +16,10 @@ https://developers.arcgis.com/documentation/mapping-apis-and-services/get-starte
     />
     <title>Esri Leaflet: Customize a vector tile layer style</title>
 
-    <!-- Load Leaflet from CDN or local node_modules -->
     <link rel="stylesheet" href="../node_modules/leaflet/dist/leaflet.css" />
     <script src="../node_modules/leaflet/dist/leaflet.js"></script>
-
-    <!--
-        Load maplibre-gl from CDN or local node_modules for dev/debug purposes because it is not bundled in Esri Leaflet Vector's dev/debug code
-        (note also that loading maplibre-gl.css is not necessary)
-    -->
-    <script
-      src="../node_modules/maplibre-gl/dist/maplibre-gl.mjs"
-      type="module"
-    ></script>
-
-    <!-- Load Esri Leaflet and Esri Leaflet Vector plugin dev/debug version -->
     <script src="../node_modules/esri-leaflet/dist/esri-leaflet.js"></script>
-    <script src="../dist/esri-leaflet-vector-debug.js"></script>
+    <script src="../dist/esri-leaflet-vector.js"></script>
 
     <style>
       body {
@@ -55,7 +43,6 @@ https://developers.arcgis.com/documentation/mapping-apis-and-services/get-starte
     <div id="map"></div>
 
     <script type="module">
-      const apiKey = "< YOUR VALID API KEY HERE >";
 
       const basemapEnum = "ArcGIS:Streets";
 
@@ -64,7 +51,7 @@ https://developers.arcgis.com/documentation/mapping-apis-and-services/get-starte
       }).setView([34.02, -118.805], 13);
 
       const basemap = L.esri.Vector.vectorBasemapLayer(basemapEnum, {
-        apiKey: apiKey,
+        apiKey: "YOUR API KEY HERE",
         pane: "tilePane",
       }).addTo(map);
 

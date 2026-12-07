@@ -7,25 +7,10 @@
       content="initial-scale=1,maximum-scale=1,user-scalable=no"
     />
     <title>Esri Leaflet Vector: RTL language support</title>
-    <!-- Load Leaflet from CDN or local node_modules -->
     <link rel="stylesheet" href="../node_modules/leaflet/dist/leaflet.css" />
     <script src="../node_modules/leaflet/dist/leaflet.js"></script>
-
-    <!--
-        Load maplibre-gl from CDN or local node_modules for dev/debug purposes because it is not bundled in Esri Leaflet Vector's dev/debug code
-        (note also that loading maplibre-gl.css is not necessary)
-    -->
-    <script
-      src="../node_modules/maplibre-gl/dist/maplibre-gl.mjs"
-      type="module"
-    ></script>
-
-    <!-- Load Esri Leaflet and Esri Leaflet Vector plugin dev/debug version -->
     <script src="../node_modules/esri-leaflet/dist/esri-leaflet.js"></script>
-    <script src="../dist/esri-leaflet-vector-debug.js"></script>
-
-    <!-- But note that maplibre-gl is bundled in Esri Leaflet Vector's production code -->
-    <!-- <script src="../dist/esri-leaflet-vector.js"></script> -->
+    <script src="../dist/esri-leaflet-vector.js"></script>
     <style>
       body {
         margin: 0;
@@ -46,22 +31,17 @@
 
   <body>
     <div id="map"></div>
-    <script>
+    <script type="module">
+
       const map = L.map("map", {
         minZoom: 2,
       }).setView([25.19, 55.317], 4);
 
-      const apiKey = "< YOUR ARCGIS API KEY HERE >";
-
       const basemap = L.esri.Vector.vectorBasemapLayer("arcgis/outdoor", {
-        apikey: apiKey,
+        apiKey: "YOUR API KEY HERE",
         language: "ar",
       }).addTo(map);
 
-      // Support RTL languages such as Arabic and Hebrew - this method is no longer necessary as of MapLibre 6.0
-      L.esri.Vector.setRTLTextPlugin(
-        "https://unpkg.com/@mapbox/mapbox-gl-rtl-text@0.2.3/mapbox-gl-rtl-text.js",
-      );
     </script>
   </body>
 </html>
