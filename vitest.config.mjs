@@ -4,7 +4,7 @@ export default defineConfig({
   test: {
     globals: true,
     include: ["spec/**/*Spec.js"],
-    setupFiles: ["./spec/setup-esm.js"],
+    setupFiles: ["./spec/setup-test-globals.js"],
     browser: {
       enabled: true,
       provider: "playwright",
