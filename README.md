@@ -148,7 +148,7 @@ L.esri.Vector.vectorTileLayer("SERVICE_URL", {
 4. Run `npm run dev` to compile the raw source inside a newly created `dist` folder and start up a development web server.
    - Alternatively, run `npm run start` to compile raw source code into both "debug" and "production" versions. This process will take longer to compile when saving your local changes to source code. Recommended only when building for production.
 5. Open `examples/quickstart-dev.html` to see local changes in action.
-6. For CDN-oriented quickstarts, also review `examples/quickstart-cdn-bundled.html` and `examples/quickstart-cdn-unbundled.html`.
+6. For CDN-oriented quickstarts, also review `examples/quickstart-cdn-bundled.html` (production `dist/esri-leaflet-vector.js`) and `examples/quickstart-cdn-unbundled.html` (debug `dist/esri-leaflet-vector-debug.js`).
 
 ### Advanced Development Instructions
 
@@ -158,7 +158,7 @@ L.esri.Vector.vectorTileLayer("SERVICE_URL", {
 4. Run `npm run build` to compile the raw source inside a newly created `dist` folder.
 5. Run `npm test` from the command line to execute tests.
 6. Open `examples/quickstart-dev.html` or `examples/quickstart-prod.html` to see local changes in action.
-7. For CDN-oriented quickstarts, also review `examples/quickstart-cdn-bundled.html` and `examples/quickstart-cdn-unbundled.html`.
+7. For CDN-oriented quickstarts, also review `examples/quickstart-cdn-bundled.html` (uses build from `dist/esri-leaflet-vector.js`) and `examples/quickstart-cdn-unbundled.html` (uses build from `dist/esri-leaflet-vector-debug.js`).
 8. Create a [pull request](https://help.github.com/articles/creating-a-pull-request) if you'd like to share your work.
 
 ## Dependencies
