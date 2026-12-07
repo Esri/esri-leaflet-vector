@@ -12,6 +12,12 @@ function setWorkerUrlFn() {
     : null;
 }
 
+function getMaplibreVersion() {
+  return maplibregl && typeof maplibregl.getVersion === "function"
+    ? maplibregl.getVersion()
+    : null;
+}
+
 /**
  * Returns true when the URL is already configured or when this helper can
  * infer and set one based on the plugin script URL.
@@ -33,11 +39,12 @@ export function autoSetMaplibreWorkerUrl(scriptUrl) {
   }
 
   try {
-    const workerUrl = new URL(
-      "maplibre-gl-worker.mjs",
-      resolvedScriptUrl,
-    ).toString();
-    setWorker(workerUrl);
+    const workerUrl = new URL("maplibre-gl-worker.mjs", resolvedScriptUrl);
+    const maplibreVersion = getMaplibreVersion();
+    if (maplibreVersion) {
+      workerUrl.searchParams.set("v", maplibreVersion);
+    }
+    setWorker(workerUrl.toString());
     return true;
   } catch {
     return false;
