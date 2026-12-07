@@ -4,7 +4,7 @@ import {
   configureBundledMaplibreWorkerUrl,
   getMaplibreWorkerUrl,
   setMaplibreWorkerUrl,
-} from "./BundledMaplibreWorkerUrl.js";
+} from "./MaplibreWorkerUrl.js";
 
 configureBundledMaplibreWorkerUrl();
 
