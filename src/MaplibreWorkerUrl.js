@@ -22,7 +22,7 @@ function getMaplibreVersion() {
  * Returns true when the URL is already configured or when this helper can
  * infer and set one based on the plugin script URL.
  */
-export function autoSetMaplibreWorkerUrl(scriptUrl) {
+export function autoConfigureMaplibreWorkerUrl(scriptUrl) {
   const getWorker = getWorkerUrlFn();
   const setWorker = setWorkerUrlFn();
   if (!getWorker || !setWorker) {
