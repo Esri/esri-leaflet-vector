@@ -2,24 +2,13 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Esri Leaflet Vector Quickstart (CDN with MapLibre bundled)</title>
+    <title>CDN quickstart - Esri Leaflet Vector</title>
 
-    <!-- Real latest CDN workflow (kept commented because versions may drift and break compatibility) -->
-    <!--
+    <!-- CDN imports from unpkg using latest package versions -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
     <script src="https://unpkg.com/esri-leaflet/dist/esri-leaflet.js"></script>
     <script src="https://unpkg.com/esri-leaflet-vector@latest/dist/esri-leaflet-vector.js"></script>
-    -->
-
-    <!-- Mock CDN workflow using pinned package versions from unpkg -->
-    <link
-      rel="stylesheet"
-      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-    />
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script src="https://unpkg.com/esri-leaflet@3.0.19/dist/esri-leaflet.js"></script>
-    <script src="https://unpkg.com/esri-leaflet-vector@5.0.0/dist/esri-leaflet-vector.js"></script>
 
     <style>
       html,
@@ -37,7 +26,7 @@
   <body>
     <div id="map"></div>
 
-    <script type="module">
+    <script>
 
       console.table({
         "L.version": L.version,
@@ -50,6 +39,7 @@
       L.esri.Vector.vectorBasemapLayer("ArcGIS:Streets", {
         apiKey: "YOUR API KEY HERE",
       }).addTo(map);
+      
     </script>
   </body>
 </html>

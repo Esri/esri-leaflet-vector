@@ -42,7 +42,7 @@ https://developers.arcgis.com/documentation/mapping-apis-and-services/get-starte
   <body>
     <div id="map"></div>
 
-    <script type="module">
+    <script>
 
       const basemapEnum = "ArcGIS:Streets";
 
@@ -58,6 +58,7 @@ https://developers.arcgis.com/documentation/mapping-apis-and-services/get-starte
       const vtl = L.esri.Vector.vectorTileLayer(
         "https://vectortileservices3.arcgis.com/GVgbJbqm8hXASVYi/arcgis/rest/services/Santa_Monica_Mountains_Parcels_VTL/VectorTileServer",
         {
+          // Apply client-side styling using MapLibre style specification.
           style: function (style) {
             console.log(style);
             style.layers[0].paint["fill-color"] = "#ff0000";

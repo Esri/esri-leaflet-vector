@@ -31,7 +31,7 @@
   </head>
   <body>
     <div id="map"></div>
-    <script type="module">
+    <script>
 
       const map = L.map("map", {
         minZoom: 2,
@@ -59,6 +59,9 @@
               getLayer(worldview.code),
             ]),
           );
+
+          worldviewOptions['United States of America'].addTo(map);
+
           L.control
             .layers(worldviewOptions, null, { collapsed: false })
             .addTo(map);

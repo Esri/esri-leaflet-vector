@@ -2,7 +2,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Esri Leaflet Vector Quickstart</title>
+    <title>Custom Vector Tile Layer - Esri Leaflet Vector</title>
 
     <link rel="stylesheet" href="../node_modules/leaflet/dist/leaflet.css" />
     <script src="../node_modules/leaflet/dist/leaflet.js"></script>
@@ -25,19 +25,14 @@
   <body>
     <div id="map"></div>
 
-    <script type="module">
+    <script>
 
-      console.table({
-        "L.version": L.version,
-        "L.esri.VERSION": L.esri.VERSION,
-        "L.esri.Vector.VERSION": L.esri.Vector.VERSION,
-      });
+      var map = L.map("map", {}).setView([34.0739, -118.24], 15);
 
-      var map = L.map("map", {}).setView([34.0522, -118.2437], 15);
-
-      L.esri.Vector.vectorBasemapLayer("osm/streets", {
-        apiKey: "YOUR API KEY HERE",
-      }).addTo(map);
+      // Load a custom VTL showing contours around Dodger Stadium from Item ID
+      L.esri.Vector.vectorTileLayer("18d32a699af64bfba4e78eba5a4dd705").addTo(
+        map,
+      );
     </script>
   </body>
 </html>

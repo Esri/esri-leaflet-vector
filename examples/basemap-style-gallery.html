@@ -2,12 +2,12 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Esri Leaflet Vector Basemap Gallery</title>
+    <title>Basemap Style Gallery - Esri Leaflet Vector</title>
 
     <link rel="stylesheet" href="../node_modules/leaflet/dist/leaflet.css" />
     <script src="../node_modules/leaflet/dist/leaflet.js"></script>
     <script src="../node_modules/esri-leaflet/dist/esri-leaflet.js"></script>
-    <script src="../dist/esri-leaflet-vector-debug.js"></script>
+    <script src="../dist/esri-leaflet-vector.js"></script>
 
     <style>
       html,
@@ -25,34 +25,17 @@
   <body>
     <div id="map"></div>
 
-    <script type="module">
-      import * as maplibregl from "../node_modules/maplibre-gl/dist/maplibre-gl.mjs";
-
-      if (!maplibregl.getWorkerUrl()) {
-        maplibregl.setWorkerUrl(
-          new URL(
-            "../node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs",
-            import.meta.url,
-          ).toString(),
-        );
-      }
-
-      globalThis.maplibregl = maplibregl;
-
-      console.table({
-        "L.version": L.version,
-        "L.esri.VERSION": L.esri.VERSION,
-        "L.esri.Vector.VERSION": L.esri.Vector.VERSION,
-        "maplibregl.version": maplibregl.version || maplibregl.getVersion(), // at maplibre-gl@4, must call getVersion
-      });
+    <script>
 
       // deeper than zoom level 15, missing tiles may be encountered
       var map = L.map("map", {}).setView([34.0522, -118.2437], 15);
 
       var vectorTiles = {};
 
+      const apiKey = "YOUR API KEY HERE";
+
       vectorTiles["Default"] = L.esri.Vector.vectorBasemapLayer("", {
-        apiKey: "YOUR API KEY HERE",
+        apiKey
       });
 
       L.esri.get(
@@ -71,7 +54,7 @@
             vectorTiles[style.name] = L.esri.Vector.vectorBasemapLayer(
               style.path,
               {
-                apiKey: "YOUR API KEY HERE",
+                apiKey
               },
             );
           });
