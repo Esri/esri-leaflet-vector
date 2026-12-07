@@ -86,8 +86,8 @@ function detectCurrentScriptUrl() {
 function isBundledPluginScriptUrl(scriptUrl) {
   try {
     const url = new URL(scriptUrl, document.baseURI);
-    // Auto worker setup is only for bundled browser builds.
-    return /esri-leaflet-vector(?:-bundled)?\.js$/.test(url.pathname);
+    // Auto worker setup is only for the current production browser build.
+    return /esri-leaflet-vector\.js$/.test(url.pathname);
   } catch {
     return false;
   }
