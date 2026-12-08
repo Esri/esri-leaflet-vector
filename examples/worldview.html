@@ -7,19 +7,10 @@
     />
     <title>Esri Leaflet Vector: Display basemap places</title>
 
-    <!-- Load Leaflet from CDN or local node_modules -->
     <link rel="stylesheet" href="../node_modules/leaflet/dist/leaflet.css" />
     <script src="../node_modules/leaflet/dist/leaflet.js"></script>
-
-    <!--
-    Load maplibre-gl from CDN or local node_modules for dev/debug purposes because it is not bundled in Esri Leaflet Vector's dev/debug code
-    (note also that loading maplibre-gl.css is not necessary)
-  -->
-    <script src="../node_modules/maplibre-gl/dist/maplibre-gl.js"></script>
-
-    <!-- Load Esri Leaflet and Esri Leaflet Vector plugin dev/debug version -->
     <script src="../node_modules/esri-leaflet/dist/esri-leaflet.js"></script>
-    <script src="../dist/esri-leaflet-vector-debug.js"></script>
+    <script src="../dist/esri-leaflet-vector.js"></script>
 
     <style>
       body {
@@ -40,18 +31,16 @@
   </head>
   <body>
     <div id="map"></div>
-    <script type="module">
+    <script>
       const map = L.map("map", {
         minZoom: 2,
       }).setView([35.7088, 48.879], 4);
-
-      const apiKey = "< YOUR ARCGIS API KEY HERE >";
 
       const basemapStyle = "arcgis/light-gray";
 
       const getLayer = (code) => {
         return L.esri.Vector.vectorBasemapLayer(basemapStyle, {
-          apiKey: apiKey,
+          apiKey: "YOUR API KEY HERE",
           version: 2,
           worldview: code,
         });
@@ -69,6 +58,9 @@
               getLayer(worldview.code),
             ]),
           );
+
+          worldviewOptions["United States of America"].addTo(map);
+
           L.control
             .layers(worldviewOptions, null, { collapsed: false })
             .addTo(map);

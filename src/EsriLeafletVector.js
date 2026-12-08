@@ -1,5 +1,13 @@
 // export version
 import packageInfo from "../package.json";
+import {
+  configureBundledMaplibreWorkerUrl,
+  getMaplibreWorkerUrl,
+  setMaplibreWorkerUrl,
+} from "./MaplibreWorkerUrl.js";
+
+configureBundledMaplibreWorkerUrl();
+
 const version = packageInfo.version;
 export { version as VERSION };
 
@@ -9,8 +17,5 @@ export {
 } from "./VectorBasemapLayer.js";
 export { VectorTileLayer, vectorTileLayer } from "./VectorTileLayer.js";
 export { EsriUtil as Util } from "./Util.js";
-export {
-  MaplibreGLJSLayer,
-  maplibreGLJSLayer,
-  setRTLTextPlugin,
-} from "./MaplibreGLLayer.js";
+export { MaplibreGLJSLayer, maplibreGLJSLayer } from "./MaplibreGLLayer.js";
+export { getMaplibreWorkerUrl, setMaplibreWorkerUrl };

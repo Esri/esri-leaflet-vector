@@ -1,4 +1,3 @@
-/* eslint-env mocha */
 const metadata = {
   tiles: ["tile/{z}/{y}/{x}.pbf"],
   tileInfo: {

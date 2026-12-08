@@ -1,0 +1,58 @@
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      MapLibre unbundled as ESM peer dependency - Esri Leaflet Vector
+    </title>
+
+    <link rel="stylesheet" href="../node_modules/leaflet/dist/leaflet.css" />
+    <script src="../node_modules/leaflet/dist/leaflet.js"></script>
+    <script src="../node_modules/esri-leaflet/dist/esri-leaflet.js"></script>
+
+    <!-- Load the debug build of esri-leaflet-vector from /dist -->
+    <!-- MapLibre GL JS is not bundled in this version of Esri Leaflet Vector. Load it separately as a peer dependency. -->
+    <script src="../dist/esri-leaflet-vector-debug.js"></script>
+
+    <style>
+      html,
+      body {
+        margin: 0;
+      }
+
+      #map {
+        width: 100%;
+        height: 100%;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="map"></div>
+
+    <script type="module">
+      // Load MapLibre GL JS as a peer dependency - the debug version of esri-leaflet-vector does not bundle it.
+      import * as maplibregl from "../node_modules/maplibre-gl/dist/maplibre-gl.mjs";
+
+      // Under a strict CSP that disallows `blob:` in worker-src, set the MapLibre worker URL explicitly to a same-origin location.
+      if (!maplibregl.getWorkerUrl()) {
+        maplibregl.setWorkerUrl(
+          new URL(
+            "../node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs",
+            import.meta.url,
+          ).toString(),
+        );
+      }
+
+      // Expose MapLibre GL JS globally so esri-leaflet-vector can access it.
+      globalThis.maplibregl = maplibregl;
+
+      // Load map and use plugin as normal
+      var map = L.map("map", {}).setView([34.0522, -118.2437], 15);
+
+      L.esri.Vector.vectorBasemapLayer("ArcGIS:Streets", {
+        apiKey: "YOUR API KEY HERE",
+      }).addTo(map);
+    </script>
+  </body>
+</html>
